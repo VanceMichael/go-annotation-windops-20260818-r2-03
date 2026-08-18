@@ -60,6 +60,7 @@ func TestWeatherWindowOverlapReportsConflictingIDs(t *testing.T) {
 func TestCampaignBudgetIncludesLineCosts(t *testing.T) {
 	ctx := baseline()
 	ctx.Values = []int64{300, 400}
+	check(t).allowed(EvaluateCampaignFitsBudget(ctx))
 	ctx.Values = append(ctx.Values, 300)
 	checkDenied(t, "budget_exceeded").denied(EvaluateCampaignFitsBudget(ctx))
 }

@@ -13,12 +13,9 @@ func EvaluateCampaignFitsBudget(ctx Context) (Result, error) {
 		return Result{}, fault.New(fault.CodeInvalid, "policy.campaign_budget", "budget and cost cannot be negative")
 	}
 	total := ctx.Cost
-	for index, value := range ctx.Values {
+	for _, value := range ctx.Values {
 		if value < 0 {
 			return Result{}, fault.New(fault.CodeInvalid, "policy.campaign_budget", "line cost cannot be negative")
-		}
-		if index == len(ctx.Values)-1 {
-			continue
 		}
 		total += value
 	}
